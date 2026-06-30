@@ -1589,8 +1589,12 @@ static const unsigned char data[] = {
 };
 }  // namespace
 
-MetadataBytes GetAlternateFormat() {
-  return MetadataBytes(data, sizeof(data) / sizeof(data[0]));
+int alternate_format_size() {
+  return sizeof(data) / sizeof(data[0]);
+}
+
+const void* alternate_format_get() {
+  return data;
 }
 
 }  // namespace phonenumbers

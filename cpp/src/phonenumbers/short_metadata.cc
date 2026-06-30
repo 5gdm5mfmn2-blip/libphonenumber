@@ -4122,8 +4122,12 @@ static const unsigned char data[] = {
 };
 }  // namespace
 
-MetadataBytes GetShortMetadata() {
-  return MetadataBytes(data, sizeof(data) / sizeof(data[0]));
+int short_metadata_size() {
+  return sizeof(data) / sizeof(data[0]);
+}
+
+const void* short_metadata_get() {
+  return data;
 }
 
 }  // namespace phonenumbers
